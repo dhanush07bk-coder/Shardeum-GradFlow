@@ -98,3 +98,25 @@ If successful, you'll see your contract addresses and links to the block explore
 | Faucet (Discord) | https://discord.com/channels/933959587462254612/1423751569454661632 |
 | Shardeum Discord | https://discord.com/invite/shardeum |
 | Hardhat Docs | https://hardhat.org/docs |
+
+---
+
+## Prediction Market Frontend
+
+This kit includes a frontend for the prediction market smart contract.
+
+### Setup Frontend
+
+1. Navigate to the `frontend` directory
+2. Update `app.js` with your deployed contract address and ABI
+3. Open `index.html` in a Web3-enabled browser
+
+See `frontend/README.md` for detailed instructions.
+
+### Features
+
+- Create prediction events
+- Place bets on outcomes
+- Resolve events (creators only)
+- Claim rewards
+- Wallet integration with MetaMask

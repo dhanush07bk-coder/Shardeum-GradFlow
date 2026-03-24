@@ -9,24 +9,39 @@ async function main() {
   console.log(`Deployer: ${deployer.address}`);
 
   const balance = await hre.ethers.provider.getBalance(deployer.address);
-  console.log(`Balance:  ${hre.ethers.formatEther(balance)} SHM`);
+  console.log(`Balance:  ${hre.ethers.utils.formatUnits(balance, 18)} SHM`);
   console.log("=".repeat(50));
 
   // ── Deploy SimpleStorage ─────────────────────────────────────────────────
   console.log("\n[1/2] Deploying SimpleStorage...");
   const SimpleStorage = await hre.ethers.getContractFactory("SimpleStorage");
   const simpleStorage = await SimpleStorage.deploy(42);
-  await simpleStorage.waitForDeployment();
-  const ssAddress = await simpleStorage.getAddress();
+  await simpleStorage.deployed();
+  const ssAddress = simpleStorage.address;
   console.log(`  SimpleStorage deployed to: ${ssAddress}`);
 
   // ── Deploy ShardeumToken ─────────────────────────────────────────────────
-  console.log("\n[2/2] Deploying ShardeumToken...");
+  console.log("\n[2/4] Deploying ShardeumToken...");
   const ShardeumToken = await hre.ethers.getContractFactory("ShardeumToken");
-  const token = await ShardeumToken.deploy("Shardeum Token", "SHT", 1_000_000);
-  await token.waitForDeployment();
-  const tokenAddress = await token.getAddress();
+  const token = await ShardeumToken.deploy("Veridict Demo Token", "VERI", 1_000_000);
+  await token.deployed();
+  const tokenAddress = token.address;
   console.log(`  ShardeumToken deployed to: ${tokenAddress}`);
+
+  // ── Deploy PredictionMarket ───────────────────────────────────────────────
+  console.log("\n[3/4] Deploying PredictionMarket...");
+  const PredictionMarket = await hre.ethers.getContractFactory("PredictionMarket");
+  const market = await PredictionMarket.deploy(tokenAddress);
+  await market.deployed();
+  const marketAddress = market.address;
+  console.log(`  PredictionMarket deployed to: ${marketAddress}`);
+
+  // ── Setup: fund deployer and contract with demo tokens
+  console.log("\n[4/4] Funding demo allocations...");
+  const sendAmount = hre.ethers.utils.parseUnits("10000", 18);
+  await token.transfer(marketAddress, sendAmount);
+  await token.transfer(deployer.address, hre.ethers.utils.parseUnits("5000", 18));
+  console.log(`  Sent ${hre.ethers.utils.formatUnits(sendAmount, 18)} VERI to market contract`);
 
   // ── Summary ──────────────────────────────────────────────────────────────
   const explorerBase =
@@ -37,7 +52,8 @@ async function main() {
   console.log("\n" + "=".repeat(50));
   console.log("Deployment complete!");
   console.log(`  SimpleStorage: ${explorerBase}/address/${ssAddress}`);
-  console.log(`  ShardeumToken: ${explorerBase}/address/${tokenAddress}`);
+  console.log(`  ShardeumToken (VERI): ${explorerBase}/address/${tokenAddress}`);
+  console.log(`  PredictionMarket: ${explorerBase}/address/${marketAddress}`);
   console.log("=".repeat(50));
 }
 

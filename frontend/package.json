@@ -1,0 +1,14 @@
+{
+  "name": "shardeum-prediction-market-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Shardeum Prediction Market",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "live-server --port=3000"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
