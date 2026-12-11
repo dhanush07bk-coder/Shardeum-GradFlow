@@ -1,26 +1,36 @@
 {
   "name": "shardeum-starter-kit",
   "version": "1.0.0",
-  "description": "Starter kit for building smart contracts on Shardeum blockchain",
+  "description": "GradFlow Web3 campus finance platform built on the Shardeum starter kit",
   "scripts": {
     "compile": "npx hardhat compile",
     "test": "npx hardhat test",
+    "node": "npx hardhat node",
     "deploy": "npx hardhat run scripts/deploy.js --network shardeum_testnet",
     "deploy:testnet": "npx hardhat run scripts/deploy.js --network shardeum_testnet",
     "deploy:mainnet": "npx hardhat run scripts/deploy.js --network shardeum_mainnet",
+    "deploy:gradflow": "npx hardhat run scripts/deploy-gradflow.js --network shardeum_testnet",
+    "deploy:gradflow:local": "npx hardhat run scripts/deploy-gradflow.js --network localhost",
+    "deploy:gradflow:mainnet": "npx hardhat run scripts/deploy-gradflow.js --network shardeum_mainnet",
     "interact": "npx hardhat run scripts/interact.js --network shardeum_testnet",
     "interact:testnet": "npx hardhat run scripts/interact.js --network shardeum_testnet",
     "interact:mainnet": "npx hardhat run scripts/interact.js --network shardeum_mainnet",
     "console": "npx hardhat console --network shardeum_testnet",
-    "console:testnet": "npx hardhat console --network shardeum_testnet"
+    "console:testnet": "npx hardhat console --network shardeum_testnet",
+    "backend": "node backend/server.js",
+    "frontend": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.4",
+    "express": "^4.21.2"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-chai-matchers": "^1.0.0",
-    "@nomicfoundation/hardhat-ethers": "^2.0.0",
-    "@nomicfoundation/hardhat-toolbox": "^2.0.0",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "chai": "^4.3.0",
-    "dotenv": "^16.0.0",
-    "ethers": "^5.7.0",
     "hardhat": "^2.22.0"
   }
 }

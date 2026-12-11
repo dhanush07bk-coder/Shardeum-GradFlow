@@ -1,14 +1,23 @@
 {
-  "name": "shardeum-prediction-market-frontend",
+  "name": "gradflow-frontend",
   "version": "1.0.0",
-  "description": "Frontend for Shardeum Prediction Market",
-  "main": "index.html",
+  "private": true,
+  "type": "module",
+  "description": "GradFlow — Decentralized Campus Finance & University Token Ecosystem on Shardeum",
   "scripts": {
-    "start": "python -m http.server 8000",
-    "dev": "live-server --port=3000"
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
   },
-  "dependencies": {},
+  "dependencies": {
+    "ethers": "^6.13.4",
+    "lucide-react": "^0.460.0",
+    "qrcode.react": "^4.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
   "devDependencies": {
-    "live-server": "^1.2.2"
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
   }
 }

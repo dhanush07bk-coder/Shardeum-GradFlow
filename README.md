@@ -1,122 +1,60 @@
-# Shardeum Starter Kit
+# GradFlow — Powering the Future of Campus Finance
 
-Get your environment ready to build and deploy smart contracts on **Shardeum** — an EVM-compatible Layer 1 blockchain.
+GradFlow is a decentralized Web3 wallet, university token launchpad, and campus rewards ecosystem built on **Shardeum EVM** using the `Shardeum-kit` Hardhat and MetaMask foundation.
 
----
+## Architecture
 
-## Step 1 — Install Prerequisites
+- **Smart Contracts (`contracts/`)**
+  - `GradFlowToken.sol`: Native ERC-20 (`GFT`, initial supply `1,000,000 GFT`) with OpenZeppelin `AccessControl` (`MINTER_ROLE`) and `ERC20Burnable`.
+  - `UniversityTokenFactory.sol`: Platform registry & factory enforcing Platform Administrator (`DEFAULT_ADMIN_ROLE`) approval for universities and University Administrators.
+  - `UniversityToken.sol`: Dedicated ERC-20 contract deployed per university with launchpad pool (`buyTokens`), direct admin distribution (`distribute`, `batchDistribute`), holder tracking, and proceeds withdrawal.
+  - `RewardDistribution.sol`: On-chain GFT distribution (`distributeReward`) and escrowed reward campaigns (`createRewardCampaign`, `setEligibleStudents`, `claimCampaignReward`, `awardCampaignReward`, `closeCampaign`).
+  - `WrappedBTCAsset.sol`: `sWBTC` (8 decimals), clearly labeled as an ERC-20 wrapped representation on Shardeum EVM—not native Bitcoin.
+  - Starter-kit contracts (`SimpleStorage.sol`, `ShardeumToken.sol`, `PredictionMarket.sol`) remain preserved.
+- **Off-Chain Metadata API (`backend/`)**
+  - Node.js + Express (`backend/server.js`) storing only off-chain profiles, university admin applications, extended token metadata, and off-chain activity logs (`backend/data/db.json`) with EIP-191 wallet signature verification.
+- **Frontend (`frontend/`)**
+  - React + Vite + Ethers v6 application featuring MetaMask connectivity, Shardeum Testnet (`8119`) / Mainnet (`8118`) / Localhost (`31337`) support, 15+ screens across Student, University Admin, and Platform Admin workflows, QR codes, and on-chain SVG portfolio/activity charts.
 
-Make sure you have the following installed:
+## Quick Start
 
-- [Node.js](https://nodejs.org/) (v18 or v20 recommended)
-- [Git](https://git-scm.com/)
-- [MetaMask](https://metamask.io/) browser extension
-
----
-
-## Step 2 — Add Shardeum Testnet to MetaMask
-
-**Option A — Add automatically via the docs (easiest):**
-
-Go to [https://docs.shardeum.org/docs/overview/endpoints](https://docs.shardeum.org/docs/overview/endpoints) and click **"Add to Wallet"** next to the testnet.
-
-**Option B — Add manually in MetaMask:**
-
-1. Open MetaMask → click the network dropdown → **"Add a custom network"**
-2. Fill in the details below and click **Save**
-
-| Field | Value |
-|---|---|
-| Network Name | `Shardeum EVM Testnet` |
-| New RPC URL | `https://api-mezame.shardeum.org` |
-| Chain ID | `8119` |
-| Currency Symbol | `SHM` |
-| Block Explorer URL | `https://explorer-mezame.shardeum.org` |
-
----
-
-## Step 3 — Get Testnet SHM (Faucet)
-
-You need testnet SHM to pay for gas fees.
-
-1. Join the Shardeum Discord: [https://discord.com/invite/shardeum](https://discord.com/invite/shardeum)
-2. Verify your account by clicking the **Shardeum emoji logo** in the server
-3. Go to the `#evm-faucet` channel: [https://discord.com/channels/933959587462254612/1423751569454661632](https://discord.com/channels/933959587462254612/1423751569454661632)
-4. Type the following command (a black box with your address will appear after you type `/faucet`):
-
-```
-/faucet [address: YOUR_METAMASK_WALLET_ADDRESS]
-```
-
-SHM will be sent to your wallet shortly after.
-
----
-
-## Step 4 — Set Up the Project
-
+### 1. Install Dependencies
 ```bash
-# Install dependencies
 npm install
-
-# Copy the environment file
-cp .env.example .env
+npm --prefix frontend install
 ```
 
-Open `.env` and add your wallet private key:
-
-```
-PRIVATE_KEY=your_private_key_here
-```
-
-> **How to export your private key from MetaMask:**
-> MetaMask → Account Details → **"Show private key"** → enter your password → copy the key
-
-> **Never share your private key with anyone.**
-
----
-
-## Step 5 — Compile & Deploy
-
+### 2. Configure Environment
 ```bash
-# Compile the contracts
-npm run compile
-
-# Deploy to Shardeum testnet
-npm run deploy
+cp .env.example .env
+# Add your MetaMask private key to PRIVATE_KEY in .env (never commit .env)
 ```
 
-If successful, you'll see your contract addresses and links to the block explorer printed in the terminal.
+### 3. Compile & Test Contracts + Backend API
+```bash
+npm run compile
+npm test
+```
 
----
+### 4. Deploy GradFlow Contracts
+To deploy to **Shardeum Testnet (Mezame, Chain ID 8119)**:
+```bash
+npm run deploy:gradflow
+```
+Or to deploy to a **local Hardhat node**:
+```bash
+# Terminal 1
+npm run node
+# Terminal 2
+npm run deploy:gradflow:local
+```
+`scripts/deploy-gradflow.js` automatically exports deployed addresses and ABIs to `frontend/src/contracts/deployments.json` and `frontend/src/contracts/abis/`.
 
-## Useful Links
+### 5. Run Metadata API & Frontend
+```bash
+# Terminal A — Off-chain Metadata API (http://localhost:4000)
+npm run backend
 
-| Resource | Link |
-|---|---|
-| Shardeum Docs | https://docs.shardeum.org |
-| Testnet Explorer | https://explorer-mezame.shardeum.org |
-| Faucet (Discord) | https://discord.com/channels/933959587462254612/1423751569454661632 |
-| Shardeum Discord | https://discord.com/invite/shardeum |
-| Hardhat Docs | https://hardhat.org/docs |
-
----
-
-## Prediction Market Frontend
-
-This kit includes a frontend for the prediction market smart contract.
-
-### Setup Frontend
-
-1. Navigate to the `frontend` directory
-2. Update `app.js` with your deployed contract address and ABI
-3. Open `index.html` in a Web3-enabled browser
-
-See `frontend/README.md` for detailed instructions.
-
-### Features
-
-- Create prediction events
-- Place bets on outcomes
-- Resolve events (creators only)
-- Claim rewards
-- Wallet integration with MetaMask
+# Terminal B — React + Vite Frontend (http://localhost:5173)
+npm run frontend
+```
